@@ -1,4 +1,4 @@
-name: UGSMCS CI
+name: UGSMCS CI/CD Pipeline
 
 on:
   push:
@@ -7,29 +7,49 @@ on:
     branches: [ main ]
 
 jobs:
-  backend:
+  backend-build:
+    name: Backend Build & Package
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Build Backend
+          cache: maven
+
+      - name: Build backend JAR (skip local DB tests)
         working-directory: ./backend
         run: |
           chmod +x mvnw
           ./mvnw clean package -DskipTests
 
-  frontend:
+  frontend-build:
+    name: Frontend Build & Verify
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Build Frontend
+
+      - name: Install and build frontend
         working-directory: ./frontend
         run: |
           npm install
           npm run build
+
+  deploy-ready:
+    name: Deployment Gate
+    needs: [backend-build, frontend-build]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify artifacts ready for deployment
+        run: echo "✅ Both Backend and Frontend built successfully. Ready for deployment on Render/Vercel."
