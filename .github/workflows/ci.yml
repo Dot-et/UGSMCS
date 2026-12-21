@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 jobs:
-  backend-test:
+  backend-build-and-test:
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -30,14 +30,18 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Test backend
+      - name: Build backend
+        run: |
+          cd backend
+          chmod +x mvnw
+          ./mvnw clean package -DskipTests
+      - name: Run backend tests
         env:
           SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/ugsmcs
           SPRING_DATASOURCE_USERNAME: postgres
           SPRING_DATASOURCE_PASSWORD: postgres
         run: |
           cd backend
-          chmod +x mvnw
           ./mvnw test
 
   frontend-build:
@@ -48,8 +52,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Install and build frontend
+      - name: Install frontend
         run: |
           cd frontend
-          npm ci
+          npm install
+      - name: Build frontend
+        run: |
+          cd frontend
           npm run build
