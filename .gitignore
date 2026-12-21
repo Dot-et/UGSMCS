@@ -23,3 +23,8 @@ frontend/.vite/
 Thumbs.db
 
 *.bak
+
+.env
+backend/src/main/resources/application.properties
+
+.env
