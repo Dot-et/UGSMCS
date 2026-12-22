@@ -1,4 +1,4 @@
-﻿import { client } from "./client";
+import { client } from "./client";
 import type { Person, PersonInput, PersonUpdateInput } from "@/types/api";
 
 export async function searchPersons(q?: string): Promise<Person[]> {
@@ -31,5 +31,7 @@ export async function uploadPersonPhoto(id: number, blob: Blob): Promise<void> {
 }
 
 export function personPhotoUrl(id: number): string {
-  return `/api/persons/${id}/photograph`;
+  const base = import.meta.env.VITE_API_BASE_URL || "";
+  return `${base}/api/persons/${id}/photograph`;
+}/photograph`;
 }
