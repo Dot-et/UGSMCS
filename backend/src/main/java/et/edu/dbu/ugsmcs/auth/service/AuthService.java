@@ -21,6 +21,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+/** Authentication service (FR-3.1). */
 public class AuthService {
 
     private final UserRepository repository;
@@ -82,3 +83,4 @@ public class AuthService {
         return LoginResponse.from(user);
     }
 }
+
