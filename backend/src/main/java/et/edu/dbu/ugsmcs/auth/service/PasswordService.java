@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
  * Single place where password hashing lives (NFR-5.2.4).
  */
 @Service
+/** BCrypt password hashing service. */
 public class PasswordService {
 
     private final PasswordEncoder encoder;
@@ -23,3 +24,4 @@ public class PasswordService {
         return encoder.matches(raw, hash);
     }
 }
+
