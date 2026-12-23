@@ -17,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 /** Administrator functions for Security Officer accounts (UC-10, FR-3.1.12, 3.1.18, 3.1.19). */
 @Service
+/** Administrator user management service (FR-3.1.18). */
 public class UserAdminService {
 
     private final UserRepository userRepository;
