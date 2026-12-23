@@ -33,6 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 /** UC-05 (entry) and UC-06 (exit), including Block Status and the exit authorization check. */
 @Service
+/** Gate entry/exit transaction service (FR-3.5?3.6). */
 public class GateService {
 
     private final MaterialRecordRepository materialRepository;
@@ -146,3 +147,4 @@ public class GateService {
         return value == null || value.isBlank() ? null : value.trim();
     }
 }
+
