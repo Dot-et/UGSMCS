@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/categories")
+/** Material category REST endpoints. */
 public class MaterialCategoryController {
 
     private final MaterialCategoryService service;
@@ -51,3 +52,4 @@ public class MaterialCategoryController {
         return service.findById(id);
     }
 }
+
