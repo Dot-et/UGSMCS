@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/auth")
+/** Authentication REST endpoints (FR-3.1). */
 public class AuthController {
 
     public static final String SPRING_SECURITY_CONTEXT_KEY = "SPRING_SECURITY_CONTEXT";
@@ -53,3 +54,4 @@ public class AuthController {
         return ResponseEntity.noContent().build();
     }
 }
+
