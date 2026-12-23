@@ -1,4 +1,4 @@
-﻿export type Role = "ADMINISTRATOR" | "SECURITY_OFFICER";
+export type Role = "ADMINISTRATOR" | "SECURITY_OFFICER";
 export type AccountStatus = "ACTIVE" | "DISABLED";
 export type EquipmentType = "DESKTOP_COMPUTER" | "LAPTOP_COMPUTER" | "PROJECTOR";
 export type OwnershipType = "UNIVERSITY_OWNED" | "PERSONALLY_OWNED";
@@ -47,7 +47,8 @@ export interface Person {
   id: number; personType: PersonType; fullName: string;
   identificationNumber: string | null; guestId: string | null;
   identityDocumentType: string | null; identityDocumentNumber: string | null;
-  phone: string | null;`n  hasPhoto?: boolean; active: boolean;
+  phone: string | null;
+  hasPhoto?: boolean; active: boolean;
 }
 export interface PersonInput {
   personType: PersonType; fullName: string;
