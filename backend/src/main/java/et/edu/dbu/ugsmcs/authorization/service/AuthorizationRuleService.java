@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+/** Authorization rule service (FR-3.9). */
 public class AuthorizationRuleService {
 
     private final AuthorizationRuleRepository repository;
