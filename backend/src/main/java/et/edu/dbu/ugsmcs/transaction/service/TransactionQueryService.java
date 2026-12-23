@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 /** Read-only history (UC-09). */
 @Service
+/** Transaction history query service (FR-3.10). */
 public class TransactionQueryService {
 
     private final MaterialTransactionRepository repository;
@@ -41,3 +42,4 @@ public class TransactionQueryService {
                 .stream().map(TransactionResponse::from).toList();
     }
 }
+
