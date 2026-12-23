@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+/** Opening entry creation service for approved materials. */
 public class OpeningEntryService {
 
     private final MaterialTransactionRepository repository;
