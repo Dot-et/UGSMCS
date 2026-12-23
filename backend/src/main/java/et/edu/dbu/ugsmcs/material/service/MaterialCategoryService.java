@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+/** Material category service (FR-3.4.8). */
 public class MaterialCategoryService {
 
     private final MaterialCategoryRepository repository;
