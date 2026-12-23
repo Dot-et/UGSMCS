@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/gate")
+/** Gate entry/exit REST endpoints. */
 public class GateController {
 
     private final GateService service;
