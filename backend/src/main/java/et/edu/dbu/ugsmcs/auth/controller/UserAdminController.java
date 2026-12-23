@@ -29,6 +29,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/admin/users")
 @PreAuthorize("hasRole('ADMINISTRATOR')")
+/** Administrator user management endpoints. */
 public class UserAdminController {
 
     private final UserAdminService service;
@@ -61,3 +62,4 @@ public class UserAdminController {
         service.resetPassword(id, request.newPassword(), auth.getName());
     }
 }
+
