@@ -25,6 +25,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+/** Material record lifecycle service (FR-3.4). */
 public class MaterialRecordService {
 
     private final MaterialRecordRepository repository;
@@ -204,3 +205,4 @@ public class MaterialRecordService {
         return value == null || value.isBlank() ? null : value.trim();
     }
 }
+
