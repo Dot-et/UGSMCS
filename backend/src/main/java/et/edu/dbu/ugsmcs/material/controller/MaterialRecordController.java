@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+/** Material record REST endpoints. */
 public class MaterialRecordController {
 
     private final MaterialRecordService service;
@@ -83,4 +84,5 @@ public class MaterialRecordController {
         return service.correctStatus(id, request.currentStatus(), request.reason(), authentication.getName());
     }
 }
+
 
