@@ -1,4 +1,5 @@
-import type { ButtonHTMLAttributes, forwardRef, ReactNode  } from "react";
+import { forwardRef } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 type Variant = "primary" | "secondary" | "danger" | "ghost";
 type Size = "sm" | "md" | "lg";

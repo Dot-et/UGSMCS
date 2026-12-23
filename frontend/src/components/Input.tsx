@@ -1,4 +1,5 @@
-import type { InputHTMLAttributes, forwardRef  } from "react";
+import { forwardRef } from "react";
+import type { InputHTMLAttributes } from "react";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   hasError?: boolean;
