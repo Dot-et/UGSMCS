@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/transactions")
+/** Transaction history REST endpoints. */
 public class TransactionController {
 
     private final TransactionQueryService service;
@@ -34,4 +35,5 @@ public class TransactionController {
         return service.historyByPerson(personId, page, size);
     }
 }
+
 
