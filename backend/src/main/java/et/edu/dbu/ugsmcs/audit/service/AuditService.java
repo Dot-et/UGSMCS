@@ -18,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
  * or roll back together (FR-3.11.13).
  */
 @Service
+/** Audit logging service (FR-3.11). */
 public class AuditService {
 
     private final AuditLogRepository repository;
@@ -46,3 +47,4 @@ public class AuditService {
                 .toList();
     }
 }
+
